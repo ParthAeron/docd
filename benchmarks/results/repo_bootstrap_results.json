@@ -1,0 +1,182 @@
+[
+  {
+    "repo": "spf13/cobra",
+    "language": "Go",
+    "tracked_files": 66,
+    "ast_parsed": 36,
+    "bootstrap_ms": 323.48,
+    "coverage_ms": 9.26,
+    "check_ms": 20.07,
+    "warm_query_ms": 3.34,
+    "top_3_hotspots": [
+      ".",
+      "doc",
+      "site/content"
+    ]
+  },
+  {
+    "repo": "encode/httpx",
+    "language": "Python",
+    "tracked_files": 125,
+    "ast_parsed": 60,
+    "bootstrap_ms": 404.97,
+    "coverage_ms": 11.49,
+    "check_ms": 24.62,
+    "warm_query_ms": 3.6,
+    "top_3_hotspots": [
+      "httpx",
+      "tests",
+      "."
+    ]
+  },
+  {
+    "repo": "gin-gonic/gin",
+    "language": "Go",
+    "tracked_files": 130,
+    "ast_parsed": 99,
+    "bootstrap_ms": 577.56,
+    "coverage_ms": 12.15,
+    "check_ms": 23.13,
+    "warm_query_ms": 3.83,
+    "top_3_hotspots": [
+      ".",
+      "binding",
+      "render"
+    ]
+  },
+  {
+    "repo": "BurntSushi/ripgrep",
+    "language": "Rust",
+    "tracked_files": 231,
+    "ast_parsed": 106,
+    "bootstrap_ms": 1037.35,
+    "coverage_ms": 11.6,
+    "check_ms": 28.04,
+    "warm_query_ms": 22.12,
+    "top_3_hotspots": [
+      "crates/core",
+      "crates/ignore",
+      "crates/printer"
+    ]
+  },
+  {
+    "repo": "honojs/hono",
+    "language": "TypeScript",
+    "tracked_files": 559,
+    "ast_parsed": 391,
+    "bootstrap_ms": 2240.04,
+    "coverage_ms": 22.97,
+    "check_ms": 30.44,
+    "warm_query_ms": 3.55,
+    "top_3_hotspots": [
+      "src",
+      "src/middleware",
+      "src/jsx"
+    ]
+  },
+  {
+    "repo": "vitejs/vite",
+    "language": "TypeScript",
+    "tracked_files": 3036,
+    "ast_parsed": 880,
+    "bootstrap_ms": 1315.6,
+    "coverage_ms": 31.75,
+    "check_ms": 47.28,
+    "warm_query_ms": 25.88,
+    "top_3_hotspots": [
+      "packages/vite",
+      "playground/html",
+      "packages/create-vite"
+    ]
+  },
+  {
+    "repo": "fastapi/fastapi",
+    "language": "Python",
+    "tracked_files": 3298,
+    "ast_parsed": 1243,
+    "bootstrap_ms": 3493.16,
+    "coverage_ms": 36.96,
+    "check_ms": 37.42,
+    "warm_query_ms": 3.55,
+    "top_3_hotspots": [
+      "fastapi",
+      "tests",
+      "tests/test_tutorial"
+    ]
+  },
+  {
+    "repo": "django/django",
+    "language": "Python",
+    "tracked_files": 7109,
+    "ast_parsed": 1500,
+    "bootstrap_ms": 7675.28,
+    "coverage_ms": 79.02,
+    "check_ms": 94.39,
+    "warm_query_ms": 61.71,
+    "top_3_hotspots": [
+      "django/contrib",
+      "django/utils",
+      "django/db"
+    ]
+  },
+  {
+    "repo": "kubernetes/kubernetes",
+    "language": "Go",
+    "tracked_files": 32119,
+    "ast_parsed": 917,
+    "bootstrap_ms": 6910.49,
+    "coverage_ms": 175.08,
+    "check_ms": 216.68,
+    "warm_query_ms": 218.83,
+    "top_3_hotspots": [
+      "pkg/kubelet",
+      "staging/src",
+      "pkg/scheduler"
+    ]
+  },
+  {
+    "repo": "vercel/next.js",
+    "language": "TypeScript + Rust",
+    "tracked_files": 37165,
+    "ast_parsed": 1500,
+    "bootstrap_ms": 6580.21,
+    "coverage_ms": 322.13,
+    "check_ms": 460.87,
+    "warm_query_ms": 344.14,
+    "top_3_hotspots": [
+      "turbopack/crates",
+      "test/e2e",
+      "packages/next"
+    ]
+  },
+  {
+    "repo": "microsoft/TypeScript",
+    "language": "Go (tsc)",
+    "tracked_files": 69925,
+    "ast_parsed": 484,
+    "bootstrap_ms": 8862.38,
+    "coverage_ms": 676.75,
+    "check_ms": 222.85,
+    "warm_query_ms": 3.45,
+    "top_3_hotspots": [
+      "tsc/internal",
+      "tsc/testdata",
+      "packages/typescript"
+    ]
+  },
+  {
+    "repo": "synthetic-100k",
+    "language": "Python (Scale)",
+    "tracked_files": 100100,
+    "ast_parsed": 1500,
+    "bootstrap_ms": 5412.94,
+    "coverage_ms": 474.61,
+    "check_ms": 201.59,
+    "warm_query_ms": 277.52,
+    "top_3_hotspots": [
+      "services/svc-017",
+      "services/svc-083",
+      "services/svc-000"
+    ]
+  }
+]

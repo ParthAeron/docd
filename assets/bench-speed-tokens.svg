@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 310" fill="none">
+  <defs>
+    <linearGradient id="logo-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="60%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Clean flat dark slate card matching docd-icon -->
+  <rect width="880" height="310" rx="16" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Top Header + Minimal Legend -->
+  <text x="36" y="40" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Context Retrieval Speed on 32k-70k File Repositories (ms)</text>
+  <rect x="652" y="27" width="12" height="12" rx="3" fill="#475569"/>
+  <text x="670" y="37" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#94A3B8">Without docd</text>
+  <rect x="764" y="27" width="12" height="12" rx="3" fill="url(#logo-accent)"/>
+  <text x="782" y="37" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">With docd</text>
+
+  <line x1="36" y1="58" x2="844" y2="58" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Left Column: Simple Clean Bar Chart -->
+  <!-- TypeScript -->
+  <text x="36" y="90" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#E2E8F0">microsoft/TypeScript (69,925 files)</text>
+  <rect x="36" y="100" width="330" height="12" rx="4" fill="#475569"/>
+  <text x="376" y="110" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#94A3B8">8,543 ms</text>
+  <rect x="36" y="118" width="12" height="12" rx="4" fill="url(#logo-accent)"/>
+  <text x="58" y="128" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#38BDF8">271 ms (31.5x faster)</text>
+
+  <!-- Next.js -->
+  <text x="36" y="164" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#E2E8F0">vercel/next.js (37,165 files)</text>
+  <rect x="36" y="174" width="148" height="12" rx="4" fill="#475569"/>
+  <text x="194" y="184" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#94A3B8">3,821 ms</text>
+  <rect x="36" y="192" width="8" height="12" rx="4" fill="url(#logo-accent)"/>
+  <text x="54" y="202" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#38BDF8">107 ms (35.8x faster)</text>
+
+  <!-- Kubernetes -->
+  <text x="36" y="238" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#E2E8F0">kubernetes/kubernetes (32,119 files)</text>
+  <rect x="36" y="248" width="124" height="12" rx="4" fill="#475569"/>
+  <text x="170" y="258" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#94A3B8">3,209 ms</text>
+  <rect x="36" y="266" width="8" height="12" rx="4" fill="url(#logo-accent)"/>
+  <text x="54" y="276" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#38BDF8">118 ms (27.1x faster)</text>
+
+  <!-- Quiet Vertical Divider -->
+  <line x1="510" y1="78" x2="510" y2="282" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Right Column: Quiet, High-Contrast Suite Metrics -->
+  <text x="542" y="92" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#94A3B8" letter-spacing="0.6">12 STANDARD COMMITS</text>
+  <text x="542" y="118" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20" font-weight="800" fill="#F8FAFC">9.9x faster  ·  -64.5% tokens</text>
+  <text x="542" y="138" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#38BDF8">Decision reversals: 17 -&gt; 0  ·  100% file recall</text>
+
+  <line x1="542" y1="158" x2="844" y2="158" stroke="#1E293B" stroke-width="1"/>
+
+  <text x="542" y="182" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#94A3B8" letter-spacing="0.6">6 MAJOR CROSS-MODULE PRS</text>
+  <text x="542" y="208" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20" font-weight="800" fill="#F8FAFC">9.6% -&gt; 100% file recall</text>
+  <text x="542" y="228" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#A78BFA">2.7x faster  ·  Reversals: 15 -&gt; 2 (-86.7%)</text>
+
+  <line x1="542" y1="248" x2="844" y2="248" stroke="#1E293B" stroke-width="1"/>
+
+  <text x="542" y="274" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#CBD5E1">100k-file warm MCP query: <tspan font-weight="700" fill="#38BDF8">25-39 ms</tspan></text>
+</svg>

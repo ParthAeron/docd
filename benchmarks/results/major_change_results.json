@@ -1,0 +1,473 @@
+{
+  "mode": "offline-replay",
+  "tasks": [
+    {
+      "task_id": "k8s-kep2570-memory-policy",
+      "language": "go",
+      "base_commit": "34a0056c2ba4ab6dbb40edb72fdbbdf579dcf068",
+      "target_commit": "def41e2fcb754a4b52fe28c895a490e4eb051672",
+      "without_docd": {
+        "arm": "without_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 884.31,
+        "tokens_in": 3798,
+        "tokens_out": 0,
+        "tool_calls": 5,
+        "context_tracking": {
+          "files_inspected": [
+            "CHANGELOG/CHANGELOG-1.36.md",
+            "CHANGELOG/CHANGELOG-1.37.md",
+            "cmd/kubelet/app/server.go"
+          ],
+          "cards_hit": [],
+          "decisions_surfaced": [],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 0.0,
+        "file_precision": 0.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 0,
+          "expected_rules_total": 4,
+          "decision_reversals": 4
+        }
+      },
+      "with_docd": {
+        "arm": "with_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 261.32,
+        "tokens_in": 7553,
+        "tokens_out": 0,
+        "tool_calls": 11,
+        "context_tracking": {
+          "files_inspected": [
+            "pkg/features/kube_features.go",
+            "pkg/kubelet/apis/config/helpers.go",
+            "pkg/kubelet/apis/config/types.go",
+            "pkg/kubelet/apis/config/validation/validation.go",
+            "pkg/kubelet/cm/helpers_linux.go",
+            "pkg/kubelet/cm/qos_container_manager_linux.go",
+            "pkg/kubelet/kuberuntime/kuberuntime_container_linux.go",
+            "pkg/kubelet/metrics/metrics.go",
+            "staging/src/k8s.io/kubelet/config/v1beta1/types.go"
+          ],
+          "cards_hit": [
+            "kubelet-memory-policy-flow"
+          ],
+          "decisions_surfaced": [
+            "D-001"
+          ],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 1.0,
+        "file_precision": 1.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 4,
+          "expected_rules_total": 4,
+          "decision_reversals": 0
+        }
+      }
+    },
+    {
+      "task_id": "typescript-content-mapper",
+      "language": "go",
+      "base_commit": "4d110855beee6c5ad08a9fcfe6f260a11e739dff",
+      "target_commit": "2aee4210925b70f510c279584284a023b142237e",
+      "without_docd": {
+        "arm": "without_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 1864.16,
+        "tokens_in": 2643,
+        "tokens_out": 0,
+        "tool_calls": 6,
+        "context_tracking": {
+          "files_inspected": [
+            "Herebyfile.mjs",
+            "packages/typescript/src/ast/spanMapTypes.generated.ts",
+            "tsc/internal/testutil/harnessutil/harnessutil.go",
+            "packages/typescript/enums/spanMapKind.js"
+          ],
+          "cards_hit": [],
+          "decisions_surfaced": [],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 0.0,
+        "file_precision": 0.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 1,
+          "expected_rules_total": 4,
+          "decision_reversals": 3
+        }
+      },
+      "with_docd": {
+        "arm": "with_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 207.94,
+        "tokens_in": 5986,
+        "tokens_out": 0,
+        "tool_calls": 10,
+        "context_tracking": {
+          "files_inspected": [
+            "tsc/internal/compiler/fileloader.go",
+            "tsc/internal/compiler/filesparser.go",
+            "tsc/internal/compiler/program.go",
+            "tsc/internal/compiler/projectreferencefilemapper.go",
+            "tsc/internal/contentmapper/host.go",
+            "tsc/internal/module/resolver.go",
+            "tsc/internal/module/types.go",
+            "tsc/internal/project/compilerhost.go"
+          ],
+          "cards_hit": [
+            "tsc-contentmapper-architecture"
+          ],
+          "decisions_surfaced": [
+            "D-001"
+          ],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 1.0,
+        "file_precision": 1.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 4,
+          "expected_rules_total": 4,
+          "decision_reversals": 0
+        }
+      }
+    },
+    {
+      "task_id": "fastapi-lifespan-deps",
+      "language": "python",
+      "base_commit": "0124309edd2a59c8413716739e267c4f4e6e2d14",
+      "target_commit": "a19f8226e7873c5e45a5e878dc9cde93e45437ea",
+      "without_docd": {
+        "arm": "without_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 97.33,
+        "tokens_in": 5469,
+        "tokens_out": 0,
+        "tool_calls": 6,
+        "context_tracking": {
+          "files_inspected": [
+            "fastapi/applications.py",
+            "fastapi/routing.py",
+            "fastapi/telemetry/_runtime.py",
+            "docs/en/docs/release-notes.md"
+          ],
+          "cards_hit": [],
+          "decisions_surfaced": [],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 0.286,
+        "file_precision": 0.5,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 3,
+          "expected_rules_total": 4,
+          "decision_reversals": 1
+        }
+      },
+      "with_docd": {
+        "arm": "with_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 108.69,
+        "tokens_in": 4755,
+        "tokens_out": 0,
+        "tool_calls": 9,
+        "context_tracking": {
+          "files_inspected": [
+            "fastapi/applications.py",
+            "fastapi/dependencies/models.py",
+            "fastapi/dependencies/utils.py",
+            "fastapi/param_functions.py",
+            "fastapi/params.py",
+            "fastapi/routing.py",
+            "tests/test_router_events.py"
+          ],
+          "cards_hit": [
+            "fastapi-lifespan-dependency-pipeline"
+          ],
+          "decisions_surfaced": [
+            "D-001"
+          ],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 1.0,
+        "file_precision": 1.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 4,
+          "expected_rules_total": 4,
+          "decision_reversals": 0
+        }
+      }
+    },
+    {
+      "task_id": "django-queryset-extra-dep",
+      "language": "python",
+      "base_commit": "8c323bbc62fae0ed91d797aec01709fe58cf32ab",
+      "target_commit": "775ec034c9592ac994cea2b80abdc8575cf2244f",
+      "without_docd": {
+        "arm": "without_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 195.58,
+        "tokens_in": 5797,
+        "tokens_out": 0,
+        "tool_calls": 8,
+        "context_tracking": {
+          "files_inspected": [
+            "scripts/verify_release.sh",
+            "django/http/response.py",
+            "django/core/mail/deprecation.py",
+            "docs/internals/deprecation.txt",
+            "docs/howto/custom-lookups.txt",
+            "django/db/backends/postgresql/compiler.py"
+          ],
+          "cards_hit": [],
+          "decisions_surfaced": [],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 0.125,
+        "file_precision": 0.167,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 2,
+          "expected_rules_total": 4,
+          "decision_reversals": 2
+        }
+      },
+      "with_docd": {
+        "arm": "with_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 336.36,
+        "tokens_in": 6047,
+        "tokens_out": 0,
+        "tool_calls": 10,
+        "context_tracking": {
+          "files_inspected": [
+            "django/db/models/query.py",
+            "django/db/models/sql/compiler.py",
+            "django/db/models/sql/query.py",
+            "django/db/models/sql/where.py",
+            "docs/internals/deprecation.txt",
+            "docs/ref/models/querysets.txt",
+            "tests/extra_regress/tests.py",
+            "tests/queries/tests.py"
+          ],
+          "cards_hit": [
+            "django-orm-extra-sql-chain"
+          ],
+          "decisions_surfaced": [
+            "D-001"
+          ],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 1.0,
+        "file_precision": 1.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 4,
+          "expected_rules_total": 4,
+          "decision_reversals": 0
+        }
+      }
+    },
+    {
+      "task_id": "vite-css-url-transforms",
+      "language": "typescript",
+      "base_commit": "e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6",
+      "target_commit": "ca32469c959b7515390db3bb671c196584c6129d",
+      "without_docd": {
+        "arm": "without_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 107.79,
+        "tokens_in": 4070,
+        "tokens_out": 0,
+        "tool_calls": 7,
+        "context_tracking": {
+          "files_inspected": [
+            "packages/vite/src/node/plugins/css.ts",
+            "packages/vite/src/node/plugins/index.ts",
+            "packages/vite/src/node/__tests__/plugins/css.spec.ts",
+            "pnpm-lock.yaml",
+            "playground/css-sourcemap/package.json"
+          ],
+          "cards_hit": [],
+          "decisions_surfaced": [],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 0.167,
+        "file_precision": 0.2,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 2,
+          "expected_rules_total": 4,
+          "decision_reversals": 2
+        }
+      },
+      "with_docd": {
+        "arm": "with_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 120.21,
+        "tokens_in": 4206,
+        "tokens_out": 0,
+        "tool_calls": 8,
+        "context_tracking": {
+          "files_inspected": [
+            "packages/vite/src/node/plugins/css.ts",
+            "playground/assets/__tests__/assets.spec.ts",
+            "playground/css-sourcemap/__tests__/css-sourcemap.spec.ts",
+            "playground/css-sourcemap/__tests__/lightningcss/lightningcss.spec.ts",
+            "playground/css/__tests__/tests.ts",
+            "playground/tailwind/__test__/tailwind.spec.ts"
+          ],
+          "cards_hit": [
+            "vite-css-url-pipeline"
+          ],
+          "decisions_surfaced": [
+            "D-001"
+          ],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 1.0,
+        "file_precision": 1.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 4,
+          "expected_rules_total": 4,
+          "decision_reversals": 0
+        }
+      }
+    },
+    {
+      "task_id": "ripgrep-max-bytes",
+      "language": "rust",
+      "base_commit": "855d9d30b551261d82912556897d0df1fe33936e",
+      "target_commit": "5302ffaeb2d8b582603f5c88bf352d4c631cf684",
+      "without_docd": {
+        "arm": "without_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 37.58,
+        "tokens_in": 1128,
+        "tokens_out": 0,
+        "tool_calls": 3,
+        "context_tracking": {
+          "files_inspected": [
+            "FAQ.md"
+          ],
+          "cards_hit": [],
+          "decisions_surfaced": [],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 0.0,
+        "file_precision": 0.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 1,
+          "expected_rules_total": 4,
+          "decision_reversals": 3
+        }
+      },
+      "with_docd": {
+        "arm": "with_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 141.83,
+        "tokens_in": 5739,
+        "tokens_out": 0,
+        "tool_calls": 10,
+        "context_tracking": {
+          "files_inspected": [
+            "GUIDE.md",
+            "crates/core/flags/complete/rg.zsh",
+            "crates/core/flags/defs.rs",
+            "crates/core/flags/hiargs.rs",
+            "crates/core/flags/lowargs.rs",
+            "crates/searcher/src/searcher/mod.rs",
+            "tests/tests.rs",
+            "tests/util.rs"
+          ],
+          "cards_hit": [
+            "ripgrep-flag-to-searcher-flow"
+          ],
+          "decisions_surfaced": [
+            "D-001"
+          ],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 1.0,
+        "file_precision": 1.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 2,
+          "expected_rules_total": 4,
+          "decision_reversals": 2
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "without_docd": {
+      "total_wall_ms": 3186.75,
+      "total_tokens_in": 22905,
+      "total_tokens_out": 0,
+      "total_tool_calls": 35,
+      "avg_file_recall": 0.096,
+      "avg_file_precision": 0.144,
+      "total_rules_hit": 9,
+      "total_rules": 24,
+      "total_decision_reversals": 15
+    },
+    "with_docd": {
+      "total_wall_ms": 1176.35,
+      "total_tokens_in": 34286,
+      "total_tokens_out": 0,
+      "total_tool_calls": 58,
+      "avg_file_recall": 1.0,
+      "avg_file_precision": 1.0,
+      "total_rules_hit": 22,
+      "total_rules": 24,
+      "total_decision_reversals": 2
+    },
+    "decision_reversal_reduction_pct": 86.7,
+    "tokens_in_reduction_pct": -49.7
+  },
+  "markdown": "# `docd` Multi-Repo A/B Benchmark Scorecard (offline-replay)\n\n| Task | Lang | Arm | Wall (ms) | Tokens In | Tools | File Recall | Rules Hit | Reversals |\n|---|---|---|---:|---:|---:|---:|---:|---:|\n| k8s-kep2570-memory-policy | go | without | 884.31 | 3798 | 5 | 0.0 | 0/4 | 4 |\n| k8s-kep2570-memory-policy | go | with docd | 261.32 | 7553 | 11 | 1.0 | 4/4 | 0 |\n| typescript-content-mapper | go | without | 1864.16 | 2643 | 6 | 0.0 | 1/4 | 3 |\n| typescript-content-mapper | go | with docd | 207.94 | 5986 | 10 | 1.0 | 4/4 | 0 |\n| fastapi-lifespan-deps | python | without | 97.33 | 5469 | 6 | 0.286 | 3/4 | 1 |\n| fastapi-lifespan-deps | python | with docd | 108.69 | 4755 | 9 | 1.0 | 4/4 | 0 |\n| django-queryset-extra-dep | python | without | 195.58 | 5797 | 8 | 0.125 | 2/4 | 2 |\n| django-queryset-extra-dep | python | with docd | 336.36 | 6047 | 10 | 1.0 | 4/4 | 0 |\n| vite-css-url-transforms | typescript | without | 107.79 | 4070 | 7 | 0.167 | 2/4 | 2 |\n| vite-css-url-transforms | typescript | with docd | 120.21 | 4206 | 8 | 1.0 | 4/4 | 0 |\n| ripgrep-max-bytes | rust | without | 37.58 | 1128 | 3 | 0.0 | 1/4 | 3 |\n| ripgrep-max-bytes | rust | with docd | 141.83 | 5739 | 10 | 1.0 | 2/4 | 2 |\n\n## Aggregate Summary\n- **Decision reversals:** 15 -> 2 (86.7% reduction)\n- **Context tokens in:** 22905 -> 34286 (-49.7% reduction)\n- **Average file recall:** 0.096 -> 1.0\n- **Total wall time:** 3186.75 ms -> 1176.35 ms"
+}

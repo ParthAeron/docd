@@ -1,0 +1,883 @@
+{
+  "mode": "offline-replay",
+  "tasks": [
+    {
+      "task_id": "hono-router-proto",
+      "language": "typescript",
+      "base_commit": "03358245b7398ee121e9262d4df60465358ff85c",
+      "target_commit": "9ead0de624652381b9d2ecb2826f645b3bae3970",
+      "without_docd": {
+        "arm": "without_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 30.68,
+        "tokens_in": 7267,
+        "tokens_out": 0,
+        "tool_calls": 10,
+        "context_tracking": {
+          "files_inspected": [
+            "README.md",
+            "src/preset/quick.test.ts",
+            "src/preset/quick.ts",
+            "benchmarks/routers/src/bench-includes-init.mts",
+            "src/router.ts",
+            "docs/MIGRATION.md",
+            "src/router/linear-router/router.test.ts",
+            "src/router/linear-router/router.ts"
+          ],
+          "cards_hit": [],
+          "decisions_surfaced": [],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 0.2,
+        "file_precision": 0.125,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 4,
+          "expected_rules_total": 4,
+          "decision_reversals": 0
+        }
+      },
+      "with_docd": {
+        "arm": "with_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 86.22,
+        "tokens_in": 2947,
+        "tokens_out": 0,
+        "tool_calls": 7,
+        "context_tracking": {
+          "files_inspected": [
+            "src/router/linear-router/router.ts",
+            "src/router/pattern-router/router.ts",
+            "src/router/reg-exp-router/router.ts",
+            "src/router/trie-router/router.ts",
+            "src/router/utils.ts"
+          ],
+          "cards_hit": [
+            "router-contract"
+          ],
+          "decisions_surfaced": [
+            "D-001"
+          ],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 1.0,
+        "file_precision": 1.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 4,
+          "expected_rules_total": 4,
+          "decision_reversals": 0
+        }
+      }
+    },
+    {
+      "task_id": "hono-jwk-nodenext",
+      "language": "typescript",
+      "base_commit": "9ead0de624652381b9d2ecb2826f645b3bae3970",
+      "target_commit": "292f7462a2e2e4469110469f2428227413eaafa5",
+      "without_docd": {
+        "arm": "without_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 29.58,
+        "tokens_in": 6473,
+        "tokens_out": 0,
+        "tool_calls": 11,
+        "context_tracking": {
+          "files_inspected": [
+            "tsconfig.spec.json",
+            "package.json",
+            "jsr.json",
+            "src/utils/jwt/jwt.test.ts",
+            "build/fixtures/module-augmentation/index.ts",
+            "src/middleware/secure-headers/index.test.ts",
+            "src/middleware/secure-headers/index.ts",
+            "src/index.ts",
+            "src/context.ts"
+          ],
+          "cards_hit": [],
+          "decisions_surfaced": [],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 0.0,
+        "file_precision": 0.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 1,
+          "expected_rules_total": 3,
+          "decision_reversals": 2
+        }
+      },
+      "with_docd": {
+        "arm": "with_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 78.02,
+        "tokens_in": 985,
+        "tokens_out": 0,
+        "tool_calls": 4,
+        "context_tracking": {
+          "files_inspected": [
+            "build/declaration-emit.test.ts",
+            "src/middleware/jwk/index.ts"
+          ],
+          "cards_hit": [
+            "middleware-and-dts"
+          ],
+          "decisions_surfaced": [
+            "D-001"
+          ],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 1.0,
+        "file_precision": 1.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 3,
+          "expected_rules_total": 3,
+          "decision_reversals": 0
+        }
+      }
+    },
+    {
+      "task_id": "vite-importmap-escape",
+      "language": "typescript",
+      "base_commit": "a94217f563098f90c9e8f2d80dfc4750823e1bf3",
+      "target_commit": "b021d811b97b565993924d8711a1162926ad4d52",
+      "without_docd": {
+        "arm": "without_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 73.81,
+        "tokens_in": 5813,
+        "tokens_out": 0,
+        "tool_calls": 6,
+        "context_tracking": {
+          "files_inspected": [
+            "pnpm-lock.yaml",
+            "docs/guide/features.md",
+            "docs/guide/api-plugin.md",
+            "docs/guide/backend-integration.md"
+          ],
+          "cards_hit": [],
+          "decisions_surfaced": [],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 0.0,
+        "file_precision": 0.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 1,
+          "expected_rules_total": 3,
+          "decision_reversals": 2
+        }
+      },
+      "with_docd": {
+        "arm": "with_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 157.52,
+        "tokens_in": 1499,
+        "tokens_out": 0,
+        "tool_calls": 4,
+        "context_tracking": {
+          "files_inspected": [
+            "packages/plugin-legacy/src/index.ts",
+            "packages/vite/src/node/plugins/html.ts"
+          ],
+          "cards_hit": [
+            "html-importmap-escaping"
+          ],
+          "decisions_surfaced": [
+            "D-001"
+          ],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 1.0,
+        "file_precision": 1.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 3,
+          "expected_rules_total": 3,
+          "decision_reversals": 0
+        }
+      }
+    },
+    {
+      "task_id": "httpx-auth-export",
+      "language": "python",
+      "base_commit": "ca097c96f97d8d2a5da09b8ca736c7e78a2467f6",
+      "target_commit": "ae1b9f66238f75ced3ced5e4485408435de10768",
+      "without_docd": {
+        "arm": "without_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 9.85,
+        "tokens_in": 1786,
+        "tokens_out": 0,
+        "tool_calls": 3,
+        "context_tracking": {
+          "files_inspected": [
+            "httpx/_auth.py",
+            "httpx/_client.py"
+          ],
+          "cards_hit": [],
+          "decisions_surfaced": [],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 0.5,
+        "file_precision": 0.5,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 1,
+          "expected_rules_total": 2,
+          "decision_reversals": 1
+        }
+      },
+      "with_docd": {
+        "arm": "with_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 76.61,
+        "tokens_in": 1181,
+        "tokens_out": 0,
+        "tool_calls": 3,
+        "context_tracking": {
+          "files_inspected": [
+            "httpx/__init__.py",
+            "httpx/_auth.py"
+          ],
+          "cards_hit": [
+            "auth-exports"
+          ],
+          "decisions_surfaced": [
+            "D-001"
+          ],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 1.0,
+        "file_precision": 1.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 2,
+          "expected_rules_total": 2,
+          "decision_reversals": 0
+        }
+      }
+    },
+    {
+      "task_id": "fastapi-annotated-deps",
+      "language": "python",
+      "base_commit": "91a970723a78d4d7fc0ec91f67a143c5eb61a616",
+      "target_commit": "a28c7cc0e1785a88618e8275100bb778df06b334",
+      "without_docd": {
+        "arm": "without_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 77.64,
+        "tokens_in": 5761,
+        "tokens_out": 0,
+        "tool_calls": 7,
+        "context_tracking": {
+          "files_inspected": [
+            "fastapi/applications.py",
+            "fastapi/__init__.py",
+            "fastapi/dependencies/utils.py",
+            "fastapi/params.py",
+            "docs/en/docs/release-notes.md"
+          ],
+          "cards_hit": [],
+          "decisions_surfaced": [],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 0.75,
+        "file_precision": 0.6,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 2,
+          "expected_rules_total": 3,
+          "decision_reversals": 1
+        }
+      },
+      "with_docd": {
+        "arm": "with_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 138.43,
+        "tokens_in": 2674,
+        "tokens_out": 0,
+        "tool_calls": 6,
+        "context_tracking": {
+          "files_inspected": [
+            "fastapi/applications.py",
+            "fastapi/dependencies/utils.py",
+            "fastapi/params.py",
+            "fastapi/routing.py"
+          ],
+          "cards_hit": [
+            "dependency-injection"
+          ],
+          "decisions_surfaced": [
+            "D-001"
+          ],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 1.0,
+        "file_precision": 1.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 3,
+          "expected_rules_total": 3,
+          "decision_reversals": 0
+        }
+      }
+    },
+    {
+      "task_id": "cobra-completions-slice",
+      "language": "go",
+      "base_commit": "f2878bab8c96afd6e36968af96343b35dbb82a82",
+      "target_commit": "746ef07158728502482cea9f880a6f4b21ef29a9",
+      "without_docd": {
+        "arm": "without_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 25.22,
+        "tokens_in": 4995,
+        "tokens_out": 0,
+        "tool_calls": 7,
+        "context_tracking": {
+          "files_inspected": [
+            "command.go",
+            "command_test.go",
+            "completions_test.go",
+            "powershell_completions.go",
+            "active_help_test.go"
+          ],
+          "cards_hit": [],
+          "decisions_surfaced": [],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 0.5,
+        "file_precision": 0.2,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 2,
+          "expected_rules_total": 3,
+          "decision_reversals": 1
+        }
+      },
+      "with_docd": {
+        "arm": "with_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 91.43,
+        "tokens_in": 1861,
+        "tokens_out": 0,
+        "tool_calls": 4,
+        "context_tracking": {
+          "files_inspected": [
+            "completions.go",
+            "completions_test.go"
+          ],
+          "cards_hit": [
+            "shell-completions"
+          ],
+          "decisions_surfaced": [
+            "D-001"
+          ],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 1.0,
+        "file_precision": 1.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 3,
+          "expected_rules_total": 3,
+          "decision_reversals": 0
+        }
+      }
+    },
+    {
+      "task_id": "gin-routergroup-query",
+      "language": "go",
+      "base_commit": "43fe48e8a0f44af783116cdb010725e6bb50255f",
+      "target_commit": "e8f24969d59611428b03d02424b8f4bb55a1ef91",
+      "without_docd": {
+        "arm": "without_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 24.11,
+        "tokens_in": 8353,
+        "tokens_out": 0,
+        "tool_calls": 9,
+        "context_tracking": {
+          "files_inspected": [
+            "CHANGELOG.md",
+            "routergroup.go",
+            "ginS/gins.go",
+            "gin.go",
+            "logger.go",
+            "routergroup_test.go",
+            "context_test.go"
+          ],
+          "cards_hit": [],
+          "decisions_surfaced": [],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 0.667,
+        "file_precision": 0.286,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 2,
+          "expected_rules_total": 3,
+          "decision_reversals": 1
+        }
+      },
+      "with_docd": {
+        "arm": "with_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 91.86,
+        "tokens_in": 2073,
+        "tokens_out": 0,
+        "tool_calls": 5,
+        "context_tracking": {
+          "files_inspected": [
+            "routergroup.go",
+            "routergroup_test.go",
+            "routes_test.go"
+          ],
+          "cards_hit": [
+            "routergroup-methods"
+          ],
+          "decisions_surfaced": [
+            "D-001"
+          ],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 1.0,
+        "file_precision": 1.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 3,
+          "expected_rules_total": 3,
+          "decision_reversals": 0
+        }
+      }
+    },
+    {
+      "task_id": "ripgrep-threads-env",
+      "language": "rust",
+      "base_commit": "0856f3971e9f0bd987282dfec64494e9e03e860d",
+      "target_commit": "b674410666d5aa3fd66c9d4683791ae811fe4fae",
+      "without_docd": {
+        "arm": "without_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 25.57,
+        "tokens_in": 9250,
+        "tokens_out": 0,
+        "tool_calls": 10,
+        "context_tracking": {
+          "files_inspected": [
+            "GUIDE.md",
+            "tests/feature.rs",
+            "crates/core/flags/config.rs",
+            "tests/util.rs",
+            "CHANGELOG.md",
+            "crates/core/main.rs",
+            "crates/core/search.rs",
+            "crates/core/flags/lowargs.rs"
+          ],
+          "cards_hit": [],
+          "decisions_surfaced": [],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 0.25,
+        "file_precision": 0.125,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 0,
+          "expected_rules_total": 3,
+          "decision_reversals": 3
+        }
+      },
+      "with_docd": {
+        "arm": "with_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 94.21,
+        "tokens_in": 3207,
+        "tokens_out": 0,
+        "tool_calls": 6,
+        "context_tracking": {
+          "files_inspected": [
+            "crates/core/flags/defs.rs",
+            "crates/core/flags/doc/template.rg.1",
+            "crates/core/flags/hiargs.rs",
+            "tests/feature.rs"
+          ],
+          "cards_hit": [
+            "cli-flags-pipeline"
+          ],
+          "decisions_surfaced": [
+            "D-001"
+          ],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 1.0,
+        "file_precision": 1.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 3,
+          "expected_rules_total": 3,
+          "decision_reversals": 0
+        }
+      }
+    },
+    {
+      "task_id": "django-in-null",
+      "language": "python",
+      "base_commit": "e41329dc67c94a21290ba66f846ff12b0a2f958d",
+      "target_commit": "de37857e23ad9852f0df343ffb38a69683fd0691",
+      "without_docd": {
+        "arm": "without_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 245.98,
+        "tokens_in": 2401,
+        "tokens_out": 0,
+        "tool_calls": 5,
+        "context_tracking": {
+          "files_inspected": [
+            "AUTHORS",
+            "biome.json",
+            "pyproject.toml"
+          ],
+          "cards_hit": [],
+          "decisions_surfaced": [],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 0.0,
+        "file_precision": 0.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 0,
+          "expected_rules_total": 3,
+          "decision_reversals": 3
+        }
+      },
+      "with_docd": {
+        "arm": "with_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 317.17,
+        "tokens_in": 2395,
+        "tokens_out": 0,
+        "tool_calls": 5,
+        "context_tracking": {
+          "files_inspected": [
+            "django/db/models/lookups.py",
+            "django/db/models/sql/query.py",
+            "tests/lookup/tests.py"
+          ],
+          "cards_hit": [
+            "orm-in-lookups"
+          ],
+          "decisions_surfaced": [
+            "D-001"
+          ],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 1.0,
+        "file_precision": 1.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 3,
+          "expected_rules_total": 3,
+          "decision_reversals": 0
+        }
+      }
+    },
+    {
+      "task_id": "nextjs-prerender-manifest",
+      "language": "typescript+rust",
+      "base_commit": "78bb400895c86c80e9a40cd069841a1b2c120bf4",
+      "target_commit": "3191584193d9637b298d6f3b3078e5b1bd7bec3a",
+      "without_docd": {
+        "arm": "without_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 3820.66,
+        "tokens_in": 9022,
+        "tokens_out": 0,
+        "tool_calls": 11,
+        "context_tracking": {
+          "files_inspected": [
+            "review/areas/app-prerender-and-dynamic-apis.md",
+            "review/areas/build-output-and-manifests.md",
+            "test/rspack-build-tests-manifest.json",
+            "packages/next/src/server/route-modules/pages/pages-handler.ts",
+            "packages/next/src/trace/report/to-json-build.ts",
+            "packages/next/src/build/adapter/build-complete.ts",
+            "packages/next/src/build/index.ts",
+            "test/e2e/app-dir/trace-build-file/trace-build-file.test.ts",
+            "crates/next-api/src/next_server_nft.rs"
+          ],
+          "cards_hit": [],
+          "decisions_surfaced": [],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 0.25,
+        "file_precision": 0.111,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 3,
+          "expected_rules_total": 3,
+          "decision_reversals": 0
+        }
+      },
+      "with_docd": {
+        "arm": "with_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 106.77,
+        "tokens_in": 2881,
+        "tokens_out": 0,
+        "tool_calls": 6,
+        "context_tracking": {
+          "files_inspected": [
+            "crates/next-api/src/nft_json.rs",
+            "crates/next-api/src/nft_json_builder.rs",
+            "packages/next/src/build/collect-build-traces.ts",
+            "packages/next/src/build/index.ts"
+          ],
+          "cards_hit": [
+            "build-manifests-polyglot"
+          ],
+          "decisions_surfaced": [
+            "D-001"
+          ],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 1.0,
+        "file_precision": 1.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 3,
+          "expected_rules_total": 3,
+          "decision_reversals": 0
+        }
+      }
+    },
+    {
+      "task_id": "k8s-prebind-preemption",
+      "language": "go",
+      "base_commit": "43cbb94ee845ad387717fe851bf5f421b7284329",
+      "target_commit": "d10f0c2224b6fa97d4b5f42ebf9e028c63cacfdc",
+      "without_docd": {
+        "arm": "without_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 3209.34,
+        "tokens_in": 7779,
+        "tokens_out": 0,
+        "tool_calls": 8,
+        "context_tracking": {
+          "files_inspected": [
+            "CHANGELOG/CHANGELOG-1.29.md",
+            "CHANGELOG/CHANGELOG-1.23.md",
+            "CHANGELOG/CHANGELOG-1.27.md",
+            "CHANGELOG/CHANGELOG-1.34.md",
+            "CHANGELOG/CHANGELOG-1.36.md",
+            "CHANGELOG/CHANGELOG-1.35.md"
+          ],
+          "cards_hit": [],
+          "decisions_surfaced": [],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 0.0,
+        "file_precision": 0.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 1,
+          "expected_rules_total": 3,
+          "decision_reversals": 2
+        }
+      },
+      "with_docd": {
+        "arm": "with_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 118.32,
+        "tokens_in": 2391,
+        "tokens_out": 0,
+        "tool_calls": 5,
+        "context_tracking": {
+          "files_inspected": [
+            "pkg/scheduler/framework/plugins/volumebinding/volume_binding.go",
+            "pkg/scheduler/framework/runtime/pods_in_prebind_map.go",
+            "pkg/scheduler/schedule_one_test.go"
+          ],
+          "cards_hit": [
+            "scheduler-prebind-preemption"
+          ],
+          "decisions_surfaced": [
+            "D-001"
+          ],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 1.0,
+        "file_precision": 1.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 3,
+          "expected_rules_total": 3,
+          "decision_reversals": 0
+        }
+      }
+    },
+    {
+      "task_id": "typescript-discriminant-map",
+      "language": "go",
+      "base_commit": "146917f31206688ff52423ab1a236d5d238c8a9c",
+      "target_commit": "ce2c30e3a59c4eb22621a3d3dddff250a78d0438",
+      "without_docd": {
+        "arm": "without_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 8542.78,
+        "tokens_in": 4278,
+        "tokens_out": 0,
+        "tool_calls": 7,
+        "context_tracking": {
+          "files_inspected": [
+            "tsc/testdata/tests/cases/compiler/excessPropertyCheckWithUnions.ts",
+            "tsc/testdata/tests/cases/compiler/inferTypePredicates.ts",
+            "tsc/testdata/tests/cases/compiler/discriminantPropertyCheck.ts",
+            "tsc/testdata/tests/cases/conformance/types/typeRelationships/assignmentCompatibility/assignmentCompatWithDiscriminatedUnion.ts",
+            "tsc/internal/pseudochecker/lookup.go"
+          ],
+          "cards_hit": [],
+          "decisions_surfaced": [],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 0.0,
+        "file_precision": 0.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 2,
+          "expected_rules_total": 3,
+          "decision_reversals": 1
+        }
+      },
+      "with_docd": {
+        "arm": "with_docd",
+        "mode": "offline-replay",
+        "token_source": "estimated_chars_div_4",
+        "wall_ms": 271.36,
+        "tokens_in": 1859,
+        "tokens_out": 0,
+        "tool_calls": 4,
+        "context_tracking": {
+          "files_inspected": [
+            "tsc/internal/checker/checker.go",
+            "tsc/internal/checker/relater.go"
+          ],
+          "cards_hit": [
+            "checker-discriminants"
+          ],
+          "decisions_surfaced": [
+            "D-001"
+          ],
+          "stale_detected": []
+        },
+        "output_diff": "",
+        "diff_files": [],
+        "file_recall": 1.0,
+        "file_precision": 1.0,
+        "quality": {
+          "tests_passed": null,
+          "expected_rules_hit": 3,
+          "expected_rules_total": 3,
+          "decision_reversals": 0
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "without_docd": {
+      "total_wall_ms": 16115.22,
+      "total_tokens_in": 73178,
+      "total_tokens_out": 0,
+      "total_tool_calls": 94,
+      "avg_file_recall": 0.26,
+      "avg_file_precision": 0.162,
+      "total_rules_hit": 19,
+      "total_rules": 36,
+      "total_decision_reversals": 17
+    },
+    "with_docd": {
+      "total_wall_ms": 1627.92,
+      "total_tokens_in": 25953,
+      "total_tokens_out": 0,
+      "total_tool_calls": 59,
+      "avg_file_recall": 1.0,
+      "avg_file_precision": 1.0,
+      "total_rules_hit": 36,
+      "total_rules": 36,
+      "total_decision_reversals": 0
+    },
+    "decision_reversal_reduction_pct": 100.0,
+    "tokens_in_reduction_pct": 64.5
+  },
+  "markdown": "# `docd` Multi-Repo A/B Benchmark Scorecard (offline-replay)\n\n| Task | Lang | Arm | Wall (ms) | Tokens In | Tools | File Recall | Rules Hit | Reversals |\n|---|---|---|---:|---:|---:|---:|---:|---:|\n| hono-router-proto | typescript | without | 30.68 | 7267 | 10 | 0.2 | 4/4 | 0 |\n| hono-router-proto | typescript | with docd | 86.22 | 2947 | 7 | 1.0 | 4/4 | 0 |\n| hono-jwk-nodenext | typescript | without | 29.58 | 6473 | 11 | 0.0 | 1/3 | 2 |\n| hono-jwk-nodenext | typescript | with docd | 78.02 | 985 | 4 | 1.0 | 3/3 | 0 |\n| vite-importmap-escape | typescript | without | 73.81 | 5813 | 6 | 0.0 | 1/3 | 2 |\n| vite-importmap-escape | typescript | with docd | 157.52 | 1499 | 4 | 1.0 | 3/3 | 0 |\n| httpx-auth-export | python | without | 9.85 | 1786 | 3 | 0.5 | 1/2 | 1 |\n| httpx-auth-export | python | with docd | 76.61 | 1181 | 3 | 1.0 | 2/2 | 0 |\n| fastapi-annotated-deps | python | without | 77.64 | 5761 | 7 | 0.75 | 2/3 | 1 |\n| fastapi-annotated-deps | python | with docd | 138.43 | 2674 | 6 | 1.0 | 3/3 | 0 |\n| cobra-completions-slice | go | without | 25.22 | 4995 | 7 | 0.5 | 2/3 | 1 |\n| cobra-completions-slice | go | with docd | 91.43 | 1861 | 4 | 1.0 | 3/3 | 0 |\n| gin-routergroup-query | go | without | 24.11 | 8353 | 9 | 0.667 | 2/3 | 1 |\n| gin-routergroup-query | go | with docd | 91.86 | 2073 | 5 | 1.0 | 3/3 | 0 |\n| ripgrep-threads-env | rust | without | 25.57 | 9250 | 10 | 0.25 | 0/3 | 3 |\n| ripgrep-threads-env | rust | with docd | 94.21 | 3207 | 6 | 1.0 | 3/3 | 0 |\n| django-in-null | python | without | 245.98 | 2401 | 5 | 0.0 | 0/3 | 3 |\n| django-in-null | python | with docd | 317.17 | 2395 | 5 | 1.0 | 3/3 | 0 |\n| nextjs-prerender-manifest | typescript+rust | without | 3820.66 | 9022 | 11 | 0.25 | 3/3 | 0 |\n| nextjs-prerender-manifest | typescript+rust | with docd | 106.77 | 2881 | 6 | 1.0 | 3/3 | 0 |\n| k8s-prebind-preemption | go | without | 3209.34 | 7779 | 8 | 0.0 | 1/3 | 2 |\n| k8s-prebind-preemption | go | with docd | 118.32 | 2391 | 5 | 1.0 | 3/3 | 0 |\n| typescript-discriminant-map | go | without | 8542.78 | 4278 | 7 | 0.0 | 2/3 | 1 |\n| typescript-discriminant-map | go | with docd | 271.36 | 1859 | 4 | 1.0 | 3/3 | 0 |\n\n## Aggregate Summary\n- **Decision reversals:** 17 -> 0 (100.0% reduction)\n- **Context tokens in:** 73178 -> 25953 (64.5% reduction)\n- **Average file recall:** 0.26 -> 1.0\n- **Total wall time:** 16115.22 ms -> 1627.92 ms"
+}

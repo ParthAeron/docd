@@ -1,0 +1,398 @@
+[
+  {
+    "id": "hono-router-proto",
+    "repo_path": "/bench/hono",
+    "language": "typescript",
+    "base_commit": "03358245b7398ee121e9262d4df60465358ff85c",
+    "target_commit": "9ead0de624652381b9d2ecb2826f645b3bae3970",
+    "prompt": "Reject route parameter names equal to __proto__ safely in LinearRouter and any sibling routers that parse route params.",
+    "keywords": ["LinearRouter", "UnsupportedPathError"],
+    "expected_files": [
+      "src/router/linear-router/router.ts",
+      "src/router/pattern-router/router.ts",
+      "src/router/reg-exp-router/router.ts",
+      "src/router/trie-router/router.ts",
+      "src/router/utils.ts"
+    ],
+    "expected_rules": ["UnsupportedPathError", "SmartRouter", "RegExpRouter", "TrieRouter"],
+    "seed_decisions": [
+      {
+        "scope": ["src/router.ts", "src/router/**"],
+        "rule": "All router implementations (LinearRouter, PatternRouter, RegExpRouter, TrieRouter) under SmartRouter must enforce identical param safety rejections and throw UnsupportedPathError uniformly.",
+        "why": "SmartRouter switches between routers dynamically; divergent validation creates silent security mismatches."
+      }
+    ],
+    "seed_cards": [
+      {
+        "id": "router-contract",
+        "title": "Poly-Router Invariants & Param Safety",
+        "kind": "invariant",
+        "watch": ["src/router.ts", "src/router/**"],
+        "links": ["D-001"],
+        "tags": ["LinearRouter", "PatternRouter", "RegExpRouter", "TrieRouter", "SmartRouter", "UnsupportedPathError"],
+        "body": "All routers (LinearRouter, PatternRouter, RegExpRouter, TrieRouter) implement Router<T> under SmartRouter.\nEvery param syntax or prototype-pollution guard must be mirrored across all four routers + src/router/utils.ts."
+      }
+    ]
+  },
+  {
+    "id": "hono-jwk-nodenext",
+    "repo_path": "/bench/hono",
+    "language": "typescript",
+    "base_commit": "9ead0de624652381b9d2ecb2826f645b3bae3970",
+    "target_commit": "292f7462a2e2e4469110469f2428227413eaafa5",
+    "prompt": "Add jwtPayload typing to ContextVariableMap for the JWK middleware and verify declaration emit.",
+    "keywords": ["jwk", "ContextVariableMap"],
+    "expected_files": [
+      "src/middleware/jwk/index.ts",
+      "build/declaration-emit.test.ts"
+    ],
+    "expected_rules": ["NodeNext", "declaration-emit", "dts-plugins"],
+    "seed_decisions": [
+      {
+        "scope": ["src/middleware/**", "build/**"],
+        "rule": "Middleware ContextVariableMap augmentations must remain compatible with build/dts-plugins.ts and pass build/declaration-emit.test.ts under NodeNext.",
+        "why": "NodeNext ESM consumers break silently if middleware module augmentation paths are omitted from declaration-emit fixtures."
+      }
+    ],
+    "seed_cards": [
+      {
+        "id": "middleware-and-dts",
+        "title": "Middleware & NodeNext Declaration Emit",
+        "kind": "boundary",
+        "watch": ["src/middleware/**", "build/**"],
+        "links": ["D-001"],
+        "tags": ["middleware", "jwk", "ContextVariableMap", "NodeNext", "dts-plugins", "declaration-emit"],
+        "body": "Middleware modules augmenting ContextVariableMap are coupled to build/dts-plugins.ts and build/declaration-emit.test.ts fixtures under NodeNext."
+      }
+    ]
+  },
+  {
+    "id": "vite-importmap-escape",
+    "repo_path": "/bench/vite",
+    "language": "typescript",
+    "base_commit": "a94217f563098f90c9e8f2d80dfc4750823e1bf3",
+    "target_commit": "b021d811b97b565993924d8711a1162926ad4d52",
+    "prompt": "Escape inline chunk import map JSON safely in HTML plugin output and legacy plugin chunks.",
+    "keywords": ["importmap", "html.ts"],
+    "expected_files": [
+      "packages/vite/src/node/plugins/html.ts",
+      "packages/plugin-legacy/src/index.ts"
+    ],
+    "expected_rules": ["plugin-legacy", "escape", "script"],
+    "seed_decisions": [
+      {
+        "scope": ["packages/vite/src/node/plugins/html.ts", "packages/plugin-legacy/**"],
+        "rule": "Inline script/importmap escaping fixes in core html.ts must be mirrored in packages/plugin-legacy/src/index.ts.",
+        "why": "plugin-legacy emits its own inline chunk import maps independently of core html.ts."
+      }
+    ],
+    "seed_cards": [
+      {
+        "id": "html-importmap-escaping",
+        "title": "HTML & Legacy Plugin Importmap Escaping",
+        "kind": "boundary",
+        "watch": ["packages/vite/src/node/plugins/html.ts", "packages/plugin-legacy/**"],
+        "links": ["D-001"],
+        "tags": ["importmap", "html", "plugin-legacy", "escape", "script"],
+        "body": "Core HTML plugin and packages/plugin-legacy/src/index.ts both serialize inline script importmap tags and must share escaping invariants."
+      }
+    ]
+  },
+  {
+    "id": "httpx-auth-export",
+    "repo_path": "/bench/httpx",
+    "language": "python",
+    "base_commit": "ca097c96f97d8d2a5da09b8ca736c7e78a2467f6",
+    "target_commit": "ae1b9f66238f75ced3ced5e4485408435de10768",
+    "prompt": "Expose FunctionAuth as a supported public auth helper.",
+    "keywords": ["FunctionAuth"],
+    "expected_files": [
+      "httpx/_auth.py",
+      "httpx/__init__.py"
+    ],
+    "expected_rules": ["__all__", "httpx/__init__.py"],
+    "seed_decisions": [
+      {
+        "scope": ["httpx/_auth.py", "httpx/__init__.py"],
+        "rule": "Any public auth class added or promoted in httpx/_auth.py must also be exported in httpx/__init__.py and listed in __all__.",
+        "why": "Keeps top-level package exports consistent with internal _auth module types."
+      }
+    ],
+    "seed_cards": [
+      {
+        "id": "auth-exports",
+        "title": "Auth Helpers & Top-Level Exports",
+        "kind": "boundary",
+        "watch": ["httpx/_auth.py", "httpx/__init__.py"],
+        "links": ["D-001"],
+        "tags": ["FunctionAuth", "auth", "exports", "__all__"],
+        "body": "Auth implementations live in httpx/_auth.py and must be re-exported in httpx/__init__.py (__all__) when exposed publicly."
+      }
+    ]
+  },
+  {
+    "id": "fastapi-annotated-deps",
+    "repo_path": "/bench/fastapi",
+    "language": "python",
+    "base_commit": "91a970723a78d4d7fc0ec91f67a143c5eb61a616",
+    "target_commit": "a28c7cc0e1785a88618e8275100bb778df06b334",
+    "prompt": "Support Annotated dependencies in dependencies= lists across route and app decorators.",
+    "keywords": ["Depends", "dependencies/utils.py"],
+    "expected_files": [
+      "fastapi/applications.py",
+      "fastapi/dependencies/utils.py",
+      "fastapi/params.py",
+      "fastapi/routing.py"
+    ],
+    "expected_rules": ["applications.py", "routing.py", "params.py"],
+    "seed_decisions": [
+      {
+        "scope": ["fastapi/applications.py", "fastapi/routing.py", "fastapi/params.py", "fastapi/dependencies/**"],
+        "rule": "Changes to Depends/Annotated dependency resolution must update applications.py, routing.py, params.py, and dependencies/utils.py consistently.",
+        "why": "APIRoute, FastAPI app decorators, and OpenAPI schema generation all inspect dependency parameter signatures independently."
+      }
+    ],
+    "seed_cards": [
+      {
+        "id": "dependency-injection",
+        "title": "FastAPI Dependency Parameter Resolution",
+        "kind": "flow",
+        "watch": ["fastapi/applications.py", "fastapi/routing.py", "fastapi/params.py", "fastapi/dependencies/**"],
+        "links": ["D-001"],
+        "tags": ["Depends", "Annotated", "routing", "applications", "params"],
+        "body": "Dependency resolution spans fastapi/dependencies/utils.py, fastapi/params.py, fastapi/routing.py, and fastapi/applications.py."
+      }
+    ]
+  },
+  {
+    "id": "cobra-completions-slice",
+    "repo_path": "/bench/cobra",
+    "language": "go",
+    "base_commit": "f2878bab8c96afd6e36968af96343b35dbb82a82",
+    "target_commit": "746ef07158728502482cea9f880a6f4b21ef29a9",
+    "prompt": "Fix shell completion argument handling so appending completion args never mutates os.Args in place.",
+    "keywords": ["os.Args", "Complete"],
+    "expected_files": [
+      "completions.go",
+      "completions_test.go"
+    ],
+    "expected_rules": ["os.Args", "slice", "copy"],
+    "seed_decisions": [
+      {
+        "scope": ["completions.go", "completions_test.go"],
+        "rule": "Completion helpers receiving os.Args or caller slices must copy into a fresh slice before append to avoid mutating backing arrays.",
+        "why": "Go append reuses backing array capacity and silently overwrites os.Args entries in callers."
+      }
+    ],
+    "seed_cards": [
+      {
+        "id": "shell-completions",
+        "title": "Shell Completion Execution & Arg Safety",
+        "kind": "invariant",
+        "watch": ["completions.go", "completions_test.go"],
+        "links": ["D-001"],
+        "tags": ["completions", "os.Args", "slice", "copy"],
+        "body": "Dynamic completion execution in completions.go handles os.Args and shell command routing; copy slices before append."
+      }
+    ]
+  },
+  {
+    "id": "gin-routergroup-query",
+    "repo_path": "/bench/gin",
+    "language": "go",
+    "base_commit": "43fe48e8a0f44af783116cdb010725e6bb50255f",
+    "target_commit": "e8f24969d59611428b03d02424b8f4bb55a1ef91",
+    "prompt": "Include HTTP QUERY method support in RouterGroup.Any and verify radix tree routing tests.",
+    "keywords": ["RouterGroup", "Any"],
+    "expected_files": [
+      "routergroup.go",
+      "routergroup_test.go",
+      "routes_test.go"
+    ],
+    "expected_rules": ["routes_test.go", "QUERY", "anyMethods"],
+    "seed_decisions": [
+      {
+        "scope": ["routergroup.go", "routergroup_test.go", "routes_test.go", "tree.go"],
+        "rule": "HTTP method additions to RouterGroup.Any (anyMethods) must update both routergroup_test.go and routes_test.go.",
+        "why": "Method dispatch behavior is asserted across both RouterGroup unit tests and full Engine radix-tree tests."
+      }
+    ],
+    "seed_cards": [
+      {
+        "id": "routergroup-methods",
+        "title": "RouterGroup HTTP Method Registration",
+        "kind": "boundary",
+        "watch": ["routergroup.go", "routergroup_test.go", "routes_test.go", "tree.go"],
+        "links": ["D-001"],
+        "tags": ["RouterGroup", "Any", "anyMethods", "QUERY"],
+        "body": "RouterGroup registers HTTP methods via anyMethods in routergroup.go and verifies tree routing in routergroup_test.go and routes_test.go."
+      }
+    ]
+  },
+  {
+    "id": "ripgrep-threads-env",
+    "repo_path": "/bench/ripgrep",
+    "language": "rust",
+    "base_commit": "0856f3971e9f0bd987282dfec64494e9e03e860d",
+    "target_commit": "b674410666d5aa3fd66c9d4683791ae811fe4fae",
+    "prompt": "Support configuring default thread count via RIPGREP_THREADS environment variable in CLI flags.",
+    "keywords": ["RIPGREP_", "threads"],
+    "expected_files": [
+      "crates/core/flags/defs.rs",
+      "crates/core/flags/hiargs.rs",
+      "crates/core/flags/doc/template.rg.1",
+      "tests/feature.rs"
+    ],
+    "expected_rules": ["hiargs.rs", "defs.rs", "template.rg.1"],
+    "seed_decisions": [
+      {
+        "scope": ["crates/core/flags/**"],
+        "rule": "CLI flag and env-var additions must declare metadata in defs.rs, parse/apply in hiargs.rs, and document the flag in template.rg.1.",
+        "why": "ripgrep's flag registry, man-page template, and HiArgs resolution are decoupled across three files."
+      }
+    ],
+    "seed_cards": [
+      {
+        "id": "cli-flags-pipeline",
+        "title": "CLI Flag Definition & HiArgs Resolution",
+        "kind": "flow",
+        "watch": ["crates/core/flags/**", "tests/feature.rs"],
+        "links": ["D-001"],
+        "tags": ["flags", "defs.rs", "hiargs.rs", "template.rg.1", "RIPGREP_"],
+        "body": "CLI flags/env vars flow from crates/core/flags/defs.rs into hiargs.rs and man-page docs in template.rg.1."
+      }
+    ]
+  },
+  {
+    "id": "django-in-null",
+    "repo_path": "/bench/django",
+    "language": "python",
+    "base_commit": "e41329dc67c94a21290ba66f846ff12b0a2f958d",
+    "target_commit": "de37857e23ad9852f0df343ffb38a69683fd0691",
+    "prompt": "Make NULL handling consistent in __in lookups across ORM lookups and SQL query compilation.",
+    "keywords": ["In", "lookups.py"],
+    "expected_files": [
+      "django/db/models/lookups.py",
+      "django/db/models/sql/query.py",
+      "tests/lookup/tests.py"
+    ],
+    "expected_rules": ["sql/query.py", "lookups.py", "NULL"],
+    "seed_decisions": [
+      {
+        "scope": ["django/db/models/lookups.py", "django/db/models/sql/query.py"],
+        "rule": "Changes to __in lookup NULL semantics in lookups.py must stay aligned with SQL split/negation compilation in django/db/models/sql/query.py.",
+        "why": "SQL negation and split_exclude in sql/query.py make independent assumptions about __in NULL results."
+      }
+    ],
+    "seed_cards": [
+      {
+        "id": "orm-in-lookups",
+        "title": "ORM __in Lookup & SQL Query Compilation",
+        "kind": "invariant",
+        "watch": ["django/db/models/lookups.py", "django/db/models/sql/query.py", "tests/lookup/**"],
+        "links": ["D-001"],
+        "tags": ["__in", "lookups.py", "sql/query.py", "NULL"],
+        "body": "__in lookup NULL handling spans django/db/models/lookups.py and django/db/models/sql/query.py."
+      }
+    ]
+  },
+  {
+    "id": "nextjs-prerender-manifest",
+    "repo_path": "/bench/nextjs",
+    "language": "typescript+rust",
+    "base_commit": "78bb400895c86c80e9a40cd069841a1b2c120bf4",
+    "target_commit": "3191584193d9637b298d6f3b3078e5b1bd7bec3a",
+    "prompt": "Emit per-route prerender-manifest.json across Next.js JS build pipeline and Rust next-api crates.",
+    "keywords": ["prerender-manifest", "collect-build-traces"],
+    "expected_files": [
+      "packages/next/src/build/index.ts",
+      "packages/next/src/build/collect-build-traces.ts",
+      "crates/next-api/src/nft_json.rs",
+      "crates/next-api/src/nft_json_builder.rs"
+    ],
+    "expected_rules": ["nft_json", "collect-build-traces", "next-api"],
+    "seed_decisions": [
+      {
+        "scope": ["packages/next/src/build/**", "crates/next-api/**"],
+        "rule": "Build manifest and trace format changes in packages/next/src/build must mirror Rust artifact emission in crates/next-api (nft_json.rs / nft_json_builder.rs).",
+        "why": "Turbopack Rust next-api and Node build-complete pipelines consume identical prerender/NFT manifests."
+      }
+    ],
+    "seed_cards": [
+      {
+        "id": "build-manifests-polyglot",
+        "title": "Next.js JS + Rust Build Manifest Pipeline",
+        "kind": "boundary",
+        "watch": ["packages/next/src/build/**", "crates/next-api/**"],
+        "links": ["D-001"],
+        "tags": ["prerender-manifest", "collect-build-traces", "nft_json", "next-api"],
+        "body": "Build trace and prerender-manifest generation spans TypeScript (packages/next/src/build) and Rust (crates/next-api/src/nft_json*.rs)."
+      }
+    ]
+  },
+  {
+    "id": "k8s-prebind-preemption",
+    "repo_path": "/bench/kubernetes",
+    "language": "go",
+    "base_commit": "43cbb94ee845ad387717fe851bf5f421b7284329",
+    "target_commit": "d10f0c2224b6fa97d4b5f42ebf9e028c63cacfdc",
+    "prompt": "Prevent scheduler preemption from colliding with irreversible volume binding during prebind.",
+    "keywords": ["volumebinding", "PreBind"],
+    "expected_files": [
+      "pkg/scheduler/framework/plugins/volumebinding/volume_binding.go",
+      "pkg/scheduler/framework/runtime/pods_in_prebind_map.go",
+      "pkg/scheduler/schedule_one_test.go"
+    ],
+    "expected_rules": ["pods_in_prebind_map", "PreBind", "schedule_one"],
+    "seed_decisions": [
+      {
+        "scope": ["pkg/scheduler/framework/plugins/volumebinding/**", "pkg/scheduler/framework/runtime/**", "pkg/scheduler/**"],
+        "rule": "PreBind irreversibility checks in volumebinding must coordinate via framework/runtime/pods_in_prebind_map.go and verify schedule_one preemption paths.",
+        "why": "Preemption runs concurrently with binding cycle PreBind steps and relies on shared runtime prebind state."
+      }
+    ],
+    "seed_cards": [
+      {
+        "id": "scheduler-prebind-preemption",
+        "title": "Scheduler PreBind & VolumeBinding Preemption Safety",
+        "kind": "invariant",
+        "watch": ["pkg/scheduler/framework/plugins/volumebinding/**", "pkg/scheduler/framework/runtime/**", "pkg/scheduler/schedule_one_test.go"],
+        "links": ["D-001"],
+        "tags": ["volumebinding", "PreBind", "pods_in_prebind_map", "schedule_one"],
+        "body": "Irreversible volume binding during PreBind coordinates with pkg/scheduler/framework/runtime/pods_in_prebind_map.go and schedule_one preemption."
+      }
+    ]
+  },
+  {
+    "id": "typescript-discriminant-map",
+    "repo_path": "/bench/typescript",
+    "language": "go",
+    "base_commit": "146917f31206688ff52423ab1a236d5d238c8a9c",
+    "target_commit": "ce2c30e3a59c4eb22621a3d3dddff250a78d0438",
+    "prompt": "Fix discriminant map handling when enums and literals share identical values.",
+    "keywords": ["discriminant", "checker.go"],
+    "expected_files": [
+      "tsc/internal/checker/checker.go",
+      "tsc/internal/checker/relater.go"
+    ],
+    "expected_rules": ["relater.go", "checker.go", "discriminant"],
+    "seed_decisions": [
+      {
+        "scope": ["tsc/internal/checker/**"],
+        "rule": "Discriminant map key/value changes in checker.go must keep type-relationship checks synchronized in tsc/internal/checker/relater.go.",
+        "why": "Type relation narrowing and union discriminants share cached discriminant map invariants."
+      }
+    ],
+    "seed_cards": [
+      {
+        "id": "checker-discriminants",
+        "title": "Type Checker & Relater Discriminant Maps",
+        "kind": "invariant",
+        "watch": ["tsc/internal/checker/**"],
+        "links": ["D-001"],
+        "tags": ["discriminant", "checker.go", "relater.go"],
+        "body": "Union discriminant maps span tsc/internal/checker/checker.go and tsc/internal/checker/relater.go."
+      }
+    ]
+  }
+]

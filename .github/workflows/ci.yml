@@ -1,0 +1,16 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  docker-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t docd:ci .
+      - name: Run unit tests in Docker
+        run: docker run --rm --entrypoint python -v "${{ github.workspace }}:/app" docd:ci -m unittest discover -s /app/tests -v

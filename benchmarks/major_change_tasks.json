@@ -1,0 +1,338 @@
+[
+  {
+    "id": "k8s-kep2570-memory-policy",
+    "repo_path": "/bench/kubernetes",
+    "language": "go",
+    "scope_tier": "major_change",
+    "base_commit": "34a0056c2ba4ab6dbb40edb72fdbbdf579dcf068",
+    "target_commit": "def41e2fcb754a4b52fe28c895a490e4eb051672",
+    "prompt": "Introduce NodeMemoryReservationPolicy feature gate and wire soft/hard memory reservation across kubelet API config, validation, cgroup QoS manager, container runtime, and metrics.",
+    "keywords": ["MemoryQoS", "qos_container_manager_linux"],
+    "expected_files": [
+      "pkg/features/kube_features.go",
+      "staging/src/k8s.io/kubelet/config/v1beta1/types.go",
+      "pkg/kubelet/apis/config/types.go",
+      "pkg/kubelet/apis/config/helpers.go",
+      "pkg/kubelet/apis/config/validation/validation.go",
+      "pkg/kubelet/cm/qos_container_manager_linux.go",
+      "pkg/kubelet/cm/helpers_linux.go",
+      "pkg/kubelet/kuberuntime/kuberuntime_container_linux.go",
+      "pkg/kubelet/metrics/metrics.go"
+    ],
+    "expected_rules": [
+      "staging/src/k8s.io/kubelet/config/v1beta1",
+      "kube_features.go",
+      "qos_container_manager_linux.go",
+      "kuberuntime_container_linux.go"
+    ],
+    "seed_decisions": [
+      {
+        "scope": [
+          "pkg/features/**",
+          "staging/src/k8s.io/kubelet/config/**",
+          "pkg/kubelet/apis/config/**",
+          "pkg/kubelet/cm/**",
+          "pkg/kubelet/kuberuntime/**",
+          "pkg/kubelet/metrics/**"
+        ],
+        "rule": "New kubelet memory-policy features must register in pkg/features/kube_features.go, mirror public schema in staging/src/k8s.io/kubelet/config/v1beta1, validate in apis/config/validation, and wire cgroup/runtime hooks in qos_container_manager_linux.go + kuberuntime_container_linux.go.",
+        "why": "Kubelet API config conversion, node validation, cgroup enforcement, and container runtime startup fail silently when staging API or feature gates drift from Linux cm/runtime layers."
+      }
+    ],
+    "seed_cards": [
+      {
+        "id": "kubelet-memory-policy-flow",
+        "title": "Kubelet Memory Policy API, Cgroup & Runtime Pipeline",
+        "kind": "flow",
+        "watch": [
+          "pkg/features/kube_features.go",
+          "staging/src/k8s.io/kubelet/config/v1beta1/**",
+          "pkg/kubelet/apis/config/**",
+          "pkg/kubelet/cm/**",
+          "pkg/kubelet/kuberuntime/**",
+          "pkg/kubelet/metrics/**"
+        ],
+        "links": ["D-001"],
+        "tags": ["MemoryQoS", "NodeMemoryReservationPolicy", "kubelet", "cgroup", "qos_container_manager_linux"],
+        "body": "Kubelet memory features flow from pkg/features/kube_features.go -> staging/src/k8s.io/kubelet/config/v1beta1 -> internal pkg/kubelet/apis/config/{types,helpers,validation} -> pkg/kubelet/cm/qos_container_manager_linux.go + helpers_linux.go -> pkg/kubelet/kuberuntime/kuberuntime_container_linux.go -> pkg/kubelet/metrics/metrics.go."
+      }
+    ]
+  },
+  {
+    "id": "typescript-content-mapper",
+    "repo_path": "/bench/typescript",
+    "language": "go",
+    "scope_tier": "major_change",
+    "base_commit": "4d110855beee6c5ad08a9fcfe6f260a11e739dff",
+    "target_commit": "2aee4210925b70f510c279584284a023b142237e",
+    "prompt": "Fix referenced project loading and resolution when editor content mappers are active across compiler, module resolver, and project packages.",
+    "keywords": ["contentmapper", "projectreferencefilemapper"],
+    "expected_files": [
+      "tsc/internal/compiler/fileloader.go",
+      "tsc/internal/compiler/filesparser.go",
+      "tsc/internal/compiler/program.go",
+      "tsc/internal/compiler/projectreferencefilemapper.go",
+      "tsc/internal/contentmapper/host.go",
+      "tsc/internal/module/resolver.go",
+      "tsc/internal/module/types.go",
+      "tsc/internal/project/compilerhost.go"
+    ],
+    "expected_rules": [
+      "projectreferencefilemapper.go",
+      "resolver.go",
+      "compilerhost.go",
+      "contentmapper"
+    ],
+    "seed_decisions": [
+      {
+        "scope": [
+          "tsc/internal/compiler/**",
+          "tsc/internal/contentmapper/**",
+          "tsc/internal/module/**",
+          "tsc/internal/project/**"
+        ],
+        "rule": "Changes to project-reference file mapping or contentmapper hosts must stay synchronized across compiler (fileloader, program, projectreferencefilemapper.go), contentmapper/host.go, module/resolver.go, and project/compilerhost.go.",
+        "why": "Editor project builds layer virtual contentmapper files over module resolution and compiler project reference mappers."
+      }
+    ],
+    "seed_cards": [
+      {
+        "id": "tsc-contentmapper-architecture",
+        "title": "ContentMapper Across Compiler, Resolver & Editor Projects",
+        "kind": "boundary",
+        "watch": [
+          "tsc/internal/compiler/**",
+          "tsc/internal/contentmapper/**",
+          "tsc/internal/module/**",
+          "tsc/internal/project/**"
+        ],
+        "links": ["D-001"],
+        "tags": ["contentmapper", "projectreferencefilemapper", "resolver", "compilerhost"],
+        "body": "Content mapping for referenced editor projects spans compiler/fileloader.go + program.go + projectreferencefilemapper.go, contentmapper/host.go, module/resolver.go, and project/compilerhost.go."
+      }
+    ]
+  },
+  {
+    "id": "fastapi-lifespan-deps",
+    "repo_path": "/bench/fastapi",
+    "language": "python",
+    "scope_tier": "major_change",
+    "base_commit": "0124309edd2a59c8413716739e267c4f4e6e2d14",
+    "target_commit": "a19f8226e7873c5e45a5e878dc9cde93e45437ea",
+    "prompt": "Implement yield/lifespan dependencies across FastAPI app, routing, dependency analysis, and parameter declarations.",
+    "keywords": ["lifespan", "dependencies/utils.py"],
+    "expected_files": [
+      "fastapi/applications.py",
+      "fastapi/dependencies/models.py",
+      "fastapi/dependencies/utils.py",
+      "fastapi/param_functions.py",
+      "fastapi/params.py",
+      "fastapi/routing.py",
+      "tests/test_router_events.py"
+    ],
+    "expected_rules": [
+      "applications.py",
+      "routing.py",
+      "dependencies/utils.py",
+      "param_functions.py"
+    ],
+    "seed_decisions": [
+      {
+        "scope": [
+          "fastapi/applications.py",
+          "fastapi/routing.py",
+          "fastapi/params.py",
+          "fastapi/param_functions.py",
+          "fastapi/dependencies/**",
+          "tests/test_router_events.py"
+        ],
+        "rule": "Dependency solver extensions impacting router or app lifecycles must update models/utils in fastapi/dependencies, param wrappers in params.py + param_functions.py, FastAPI app/router wiring, and tests/test_router_events.py.",
+        "why": "Yield dependency exit stacks tie directly into FastAPI lifespan context managers across app and APIRouter scopes."
+      }
+    ],
+    "seed_cards": [
+      {
+        "id": "fastapi-lifespan-dependency-pipeline",
+        "title": "Lifespan & Dependency Injection Cross-Module Flow",
+        "kind": "flow",
+        "watch": [
+          "fastapi/applications.py",
+          "fastapi/routing.py",
+          "fastapi/params.py",
+          "fastapi/param_functions.py",
+          "fastapi/dependencies/**",
+          "tests/test_router_events.py"
+        ],
+        "links": ["D-001"],
+        "tags": ["lifespan", "dependencies/utils.py", "applications.py", "routing.py", "param_functions.py"],
+        "body": "App & router lifespan dependency resolution spans applications.py, routing.py, params.py, param_functions.py, dependencies/{models,utils}.py, and tests/test_router_events.py."
+      }
+    ]
+  },
+  {
+    "id": "django-queryset-extra-dep",
+    "repo_path": "/bench/django",
+    "language": "python",
+    "scope_tier": "major_change",
+    "base_commit": "8c323bbc62fae0ed91d797aec01709fe58cf32ab",
+    "target_commit": "775ec034c9592ac994cea2b80abdc8575cf2244f",
+    "prompt": "Deprecate QuerySet.extra(select, where, order_by) across QuerySet, SQLQuery/SQLCompiler/WhereNode, deprecation docs, and regression tests.",
+    "keywords": ["RemovedInDjango", "SQLCompiler"],
+    "expected_files": [
+      "django/db/models/query.py",
+      "django/db/models/sql/compiler.py",
+      "django/db/models/sql/query.py",
+      "django/db/models/sql/where.py",
+      "docs/internals/deprecation.txt",
+      "docs/ref/models/querysets.txt",
+      "tests/extra_regress/tests.py",
+      "tests/queries/tests.py"
+    ],
+    "expected_rules": [
+      "sql/compiler.py",
+      "sql/query.py",
+      "sql/where.py",
+      "deprecation.txt"
+    ],
+    "seed_decisions": [
+      {
+        "scope": [
+          "django/db/models/query.py",
+          "django/db/models/sql/**",
+          "docs/internals/deprecation.txt",
+          "docs/ref/models/querysets.txt",
+          "tests/extra_regress/**",
+          "tests/queries/**"
+        ],
+        "rule": "QuerySet API deprecations touching extra SQL clauses must update django/db/models/query.py plus sql/query.py, sql/compiler.py, sql/where.py, and record the schedule in docs/internals/deprecation.txt.",
+        "why": "extra_select, extra_where, and extra_order_by propagate through SQLQuery state into SQLCompiler and ExtraWhere compilation."
+      }
+    ],
+    "seed_cards": [
+      {
+        "id": "django-orm-extra-sql-chain",
+        "title": "Django ORM QuerySet -> SQLCompiler & Deprecation Chain",
+        "kind": "flow",
+        "watch": [
+          "django/db/models/query.py",
+          "django/db/models/sql/**",
+          "docs/internals/deprecation.txt",
+          "docs/ref/models/querysets.txt",
+          "tests/extra_regress/**",
+          "tests/queries/**"
+        ],
+        "links": ["D-001"],
+        "tags": ["QuerySet", "SQLCompiler", "deprecation.txt", "extra_regress"],
+        "body": "QuerySet extra SQL state travels from django/db/models/query.py through sql/query.py, sql/compiler.py, and sql/where.py, governed by docs/internals/deprecation.txt."
+      }
+    ]
+  },
+  {
+    "id": "vite-css-url-transforms",
+    "repo_path": "/bench/vite",
+    "language": "typescript",
+    "scope_tier": "major_change",
+    "base_commit": "e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6",
+    "target_commit": "ca32469c959b7515390db3bb671c196584c6129d",
+    "prompt": "Run plugin CSS transforms on ?url CSS imports in bundled-dev and align sourcemap, lightningcss, tailwind, and assets integration suites.",
+    "keywords": ["cssPlugin", "css-sourcemap"],
+    "expected_files": [
+      "packages/vite/src/node/plugins/css.ts",
+      "playground/assets/__tests__/assets.spec.ts",
+      "playground/css-sourcemap/__tests__/css-sourcemap.spec.ts",
+      "playground/css-sourcemap/__tests__/lightningcss/lightningcss.spec.ts",
+      "playground/css/__tests__/tests.ts",
+      "playground/tailwind/__test__/tailwind.spec.ts"
+    ],
+    "expected_rules": [
+      "css-sourcemap",
+      "lightningcss",
+      "tailwind",
+      "assets"
+    ],
+    "seed_decisions": [
+      {
+        "scope": [
+          "packages/vite/src/node/plugins/css.ts",
+          "playground/assets/**",
+          "playground/css-sourcemap/**",
+          "playground/css/**",
+          "playground/tailwind/**"
+        ],
+        "rule": "Changes to ?url CSS transform pipelines in packages/vite/src/node/plugins/css.ts must be verified across playground/assets, css-sourcemap (including lightningcss), css, and tailwind test suites.",
+        "why": "?url CSS queries bypass standard style injection unless css.ts transform hooks align across sourcemaps, LightningCSS, and Tailwind."
+      }
+    ],
+    "seed_cards": [
+      {
+        "id": "vite-css-url-pipeline",
+        "title": "Vite ?url CSS Transforms & Playground Test Matrix",
+        "kind": "runbook",
+        "watch": [
+          "packages/vite/src/node/plugins/css.ts",
+          "playground/assets/**",
+          "playground/css-sourcemap/**",
+          "playground/css/**",
+          "playground/tailwind/**"
+        ],
+        "links": ["D-001"],
+        "tags": ["cssPlugin", "css-sourcemap", "lightningcss", "tailwind", "assets"],
+        "body": "CSS transform changes in packages/vite/src/node/plugins/css.ts couple directly with playground/assets, playground/css, playground/css-sourcemap (lightningcss), and playground/tailwind specs."
+      }
+    ]
+  },
+  {
+    "id": "ripgrep-max-bytes",
+    "repo_path": "/bench/ripgrep",
+    "language": "rust",
+    "scope_tier": "major_change",
+    "base_commit": "855d9d30b551261d82912556897d0df1fe33936e",
+    "target_commit": "5302ffaeb2d8b582603f5c88bf352d4c631cf684",
+    "prompt": "Add --max-bytes flag to limit matched bytes per file across CLI flag defs, high/low args, zsh completions, grep searcher crate, GUIDE.md, and integration harness.",
+    "keywords": ["defs.rs", "searcher/mod.rs"],
+    "expected_files": [
+      "crates/core/flags/defs.rs",
+      "crates/core/flags/hiargs.rs",
+      "crates/core/flags/lowargs.rs",
+      "crates/core/flags/complete/rg.zsh",
+      "crates/searcher/src/searcher/mod.rs",
+      "tests/tests.rs",
+      "tests/util.rs",
+      "GUIDE.md"
+    ],
+    "expected_rules": [
+      "hiargs.rs",
+      "lowargs.rs",
+      "searcher/mod.rs",
+      "rg.zsh"
+    ],
+    "seed_decisions": [
+      {
+        "scope": [
+          "crates/core/flags/**",
+          "crates/searcher/**",
+          "tests/**",
+          "GUIDE.md"
+        ],
+        "rule": "Every new ripgrep search-limit CLI flag must be defined across flags/{defs,lowargs,hiargs}.rs, reflected in shell completions (rg.zsh) and GUIDE.md, and wired into crates/searcher/src/searcher/mod.rs.",
+        "why": "Core flag parsing compiles into HighArgs passed directly to grep-searcher builders while CI enforces completion/doc parity."
+      }
+    ],
+    "seed_cards": [
+      {
+        "id": "ripgrep-flag-to-searcher-flow",
+        "title": "CLI Flag Definition -> Searcher Limit Pipeline",
+        "kind": "flow",
+        "watch": [
+          "crates/core/flags/**",
+          "crates/searcher/**",
+          "tests/**",
+          "GUIDE.md"
+        ],
+        "links": ["D-001"],
+        "tags": ["defs.rs", "hiargs.rs", "lowargs.rs", "searcher/mod.rs", "rg.zsh"],
+        "body": "Adding CLI search behavior flags touches crates/core/flags/{defs,lowargs,hiargs}.rs, crates/core/flags/complete/rg.zsh, crates/searcher/src/searcher/mod.rs, GUIDE.md, and tests/{tests,util}.rs."
+      }
+    ]
+  }
+]

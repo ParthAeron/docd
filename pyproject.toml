@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docd"
+version = "0.2.0a0"
+description = "Git-anchored, diff-verified markdown knowledge engine for repositories"
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml>=6.0",
+    "tree-sitter-language-pack>=0.13,<1.0",
+    "mcp>=2.0",
+]
+
+[project.scripts]
+docd = "docd.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["docd*"]
+
+[tool.setuptools.package-data]
+docd = ["harness/*.md"]
